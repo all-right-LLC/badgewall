@@ -41,4 +41,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm run build
-      - run: npm publish --provenance --access public --ignore-scripts
+      # Trusted publishing adds provenance automatically when the repository is public;
+      # an explicit --provenance would fail while the repository is private.
+      - run: npm publish --access public --ignore-scripts
