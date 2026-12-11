@@ -9,8 +9,13 @@ import type { Env } from "./src/server/env";
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext) {
 		// 嵌入端點要快：不經過 Next.js
-		const { pathname } = new URL(request.url);
-		if (isEmbedPath(pathname)) return handleEmbed(request, env, ctx);
+		const url = new URL(request.url);
+		// www 一律轉到不帶 www 的網址（綁了 www 子網域時才會進來）
+		if (url.hostname.startsWith("www.")) {
+			url.hostname = url.hostname.slice(4);
+			return Response.redirect(url.toString(), 301);
+		}
+		if (isEmbedPath(url.pathname)) return handleEmbed(request, env, ctx);
 		return handler.fetch(request, env, ctx);
 	},
 	async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {

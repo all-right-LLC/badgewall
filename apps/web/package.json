@@ -15,7 +15,8 @@
 		"deploy": "opennextjs-cloudflare build && wrangler d1 migrations apply DB --remote && opennextjs-cloudflare deploy",
 		"upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
 		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-		"cf-typegen": "wrangler types --env-interface CloudflareEnv --strict-vars false ./cloudflare-env.d.ts"
+		"cf-typegen": "wrangler types --env-interface CloudflareEnv --strict-vars false ./cloudflare-env.d.ts",
+		"deploy:prod": "opennextjs-cloudflare build -c wrangler.production.jsonc && wrangler d1 migrations apply DB --remote -c wrangler.production.jsonc && opennextjs-cloudflare deploy -c wrangler.production.jsonc"
 	},
 	"dependencies": {
 		"@dnd-kit/core": "^6.3.1",

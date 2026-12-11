@@ -12,7 +12,7 @@ export type Env = CloudflareEnv & {
 	TURNSTILE_SITE_KEY?: string;
 	TURNSTILE_SECRET_KEY?: string;
 	/** Cloudflare Email Service 的 send_email 綁定（選填） */
-	EMAIL?: { send(message: { to: string; from: string; subject: string; text: string; html?: string }): Promise<unknown> };
+	EMAIL?: { send(message: { to: string; from: string | { email: string; name: string }; subject: string; text: string; html?: string }): Promise<unknown> };
 	EMAIL_FROM?: string;
 	NEXTJS_ENV?: string;
 };

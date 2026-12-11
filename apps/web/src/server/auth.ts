@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { config, getEnv, type Env } from "./env";
 import { getSiteSettings } from "./site-settings";
+import { sendMail } from "./mail";
 
 /**
  * 登入：Email 驗證碼（主要）和 GitHub（有設定才開）。
@@ -61,15 +62,7 @@ export function createAuth(env: Env) {
 				otpLength: 6,
 				expiresIn: 600,
 				async sendVerificationOTP({ email, otp }) {
-					if (env.EMAIL && env.EMAIL_FROM) {
-						await env.EMAIL.send({
-							to: email,
-							from: env.EMAIL_FROM,
-							subject: `Your Badgewall sign-in code: ${otp}`,
-							text: `Your Badgewall sign-in code is ${otp}\n\nIt expires in 10 minutes. If you didn't request it, you can ignore this email.\n\n${cfg.appUrl}`,
-						});
-						return;
-					}
+					if (await sendMail(env, email, `Your Badgewall sign-in code: ${otp}`, `Your Badgewall sign-in code is ${otp}\n\nIt expires in 10 minutes. If you didn't request it, you can ignore this email.\n\n${cfg.appUrl}`)) return;
 					// 沒設寄信：印在日誌。開放註冊時會警告，因為其他人收不到驗證碼。
 					if (!cfg.dev && (await getSiteSettings(env)).registration === "open") console.warn("EMAIL binding is not configured; users cannot receive sign-in codes");
 					console.log(`[badgewall] sign-in code for ${email}: ${otp}`);

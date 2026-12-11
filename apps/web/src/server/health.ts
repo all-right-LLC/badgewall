@@ -2,6 +2,7 @@ import type { Badge } from "@/lib/model";
 import { config, type Env } from "./env";
 import { getSiteSettings } from "./site-settings";
 import { unsafeUrls } from "./safety";
+import { sendMail } from "./mail";
 import { listBadges, toBadge } from "./walls";
 
 /**
@@ -94,12 +95,7 @@ async function notifyBroken(env: Env) {
 	for (const [email, rows] of byEmail) {
 		const lines = rows.map((r) => `- ${r.name} (${r.wall_name}): ${r.health_detail ?? "broken"}\n  ${cfg.appUrl}/app/walls/${r.wall_id}`);
 		try {
-			await env.EMAIL.send({
-				to: email,
-				from: env.EMAIL_FROM,
-				subject: `Badgewall: ${rows.length} badge${rows.length > 1 ? "s" : ""} need attention`,
-				text: `These badges failed today's check:\n\n${lines.join("\n")}\n\nA directory may have removed your listing or changed its badge URL.\n\n${cfg.appUrl}/app`,
-			});
+			await sendMail(env, email, `Badgewall: ${rows.length} badge${rows.length > 1 ? "s" : ""} need attention`, `These badges failed today's check:\n\n${lines.join("\n")}\n\nA directory may have removed your listing or changed its badge URL.\n\n${cfg.appUrl}/app`);
 			await env.DB.batch(rows.map((r) => env.DB.prepare("UPDATE badge SET notified_at = ? WHERE id = ?").bind(Date.now(), r.id)));
 		} catch (e) {
 			console.error("notify failed", e);
