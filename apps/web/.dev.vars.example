@@ -1,0 +1,15 @@
+# 複製成 .dev.vars 給本機開發用（不進版本控制）
+NEXTJS_ENV=development
+APP_URL=http://localhost:3000
+ADMIN_EMAIL=you@example.com
+# openssl rand -hex 32
+BETTER_AUTH_SECRET=
+# node scripts/generate-signing-key.mjs 產生（可留空：JSON 端點不簽章）
+SIGNING_KEY=
+# 選填：GitHub 登入
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+# 選填：shields 徽章查 GitHub API 用，避免匿名額度不夠
+GITHUB_TOKEN=
+# 選填：Google Safe Browsing API key（公開站建議設）
+SAFE_BROWSING_KEY=

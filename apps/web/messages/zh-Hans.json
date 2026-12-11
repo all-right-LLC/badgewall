@@ -1,0 +1,611 @@
+{
+	"Metadata": {
+		"title": "Badgewall：一次嵌入，放上所有目录站徽章",
+		"description": "免费、开源的徽章墙。把所有「Featured on」徽章集中在一处，嵌入一次，之后增减徽章都不必改首页。服务器端输出，目录站的爬虫看得到你的链接。",
+		"docsTitle": "文档",
+		"docsDescription": "如何嵌入 Badgewall 徽章墙：服务器端 HTML、签章 JSON、script 标签、README Markdown 和 shields 风格徽章，另有自架说明。",
+		"privacyTitle": "隐私权政策",
+		"termsTitle": "服务条款"
+	},
+	"Nav": {
+		"docs": "文档",
+		"github": "GitHub",
+		"signIn": "登录",
+		"dashboard": "控制台",
+		"language": "语言",
+		"privacy": "隐私权",
+		"terms": "条款",
+		"selfHost": "自架",
+		"madeBy": "由 <company>All Right LLC</company> 制作，以 MIT 授权开源。"
+	},
+	"Home": {
+		"eyebrow": "免费・开源・可自架",
+		"title": "嵌入一次，\n徽章全到齐。",
+		"intro": "目录站要你把它的徽章放上首页。Badgewall 把它们收在同一面墙：在控制台增减徽章，墙只要嵌入一次，网站就会自动跟上。",
+		"cta": "创建你的墙",
+		"ctaSecondary": "看文档",
+		"heroNote": "没有付费方案，不追踪访客。",
+		"demoCaption": "你的墙，直接出现在首页",
+		"stepsTitle": "三个步骤就设置好",
+		"steps": {
+			"create": {
+				"title": "创建一面墙",
+				"body": "一个产品一面墙。取个名字、填上网站、选好布局。"
+			},
+			"add": {
+				"title": "贴上徽章码",
+				"body": "把目录站给的 HTML 或 Markdown 贴进来，我们会抓出链接和图片，连深色版也一起。"
+			},
+			"embed": {
+				"title": "嵌入一次",
+				"body": "在服务器端抓 HTML，或贴一行 script。之后新增的徽章会自己出现。"
+			}
+		},
+		"featuresTitle": "照目录站的检查方式设计",
+		"features": {
+			"crawlers": {
+				"title": "爬虫看得到真正的链接",
+				"body": "墙是服务器输出的纯 HTML：只有链接和图片，不需要 JavaScript。会验证反向链接的目录站爬虫找得到。"
+			},
+			"shields": {
+				"title": "shields 风格徽章",
+				"body": "星数、版本、CI 状态、npm 版本和下载量，或任何静态徽章。可以放进墙里，也能用在 README。"
+			},
+			"health": {
+				"title": "健康检查",
+				"body": "每个徽章每天检查一次。产品被下架或图片坏掉，你会比访客先知道。"
+			},
+			"signed": {
+				"title": "签章 JSON",
+				"body": "用 Ed25519 签章的 JSON 自己渲染，就算服务器被入侵，也没办法在你的网站塞入链接。"
+			},
+			"themes": {
+				"title": "浅色和深色",
+				"body": "加上深色版图片，墙就会跟著访客的配色切换。有横排、网格、跑马灯三种布局。"
+			},
+			"readme": {
+				"title": "README 也能用",
+				"body": "复制每个徽章各自可点的 Markdown，或一张在 GitHub 上也能显示的合成 SVG。"
+			}
+		},
+		"codeTitle": "用你习惯的方式嵌入",
+		"codeBody": "服务器端输出的 HTML 才是目录站看得到的。没办法改服务器时，也可以用 script 标签。",
+		"codeTabs": {
+			"next": "Next.js",
+			"php": "PHP",
+			"script": "Script 标签",
+			"markdown": "README"
+		},
+		"faqTitle": "常见问题",
+		"faq": {
+			"free": {
+				"q": "真的免费吗？",
+				"a": "是的。没有付费方案，也不打算做。badgewall.dev 公开站有合理使用上限（20 面墙、每面 100 个徽章），让大家都能用。需要更多就自架，代码完全一样。"
+			},
+			"seo": {
+				"q": "目录站接受放在墙里的徽章吗？",
+				"a": "目录站检查的是你的页面上有没有它的链接。Badgewall 的 HTML 嵌入在你的服务器端输出，链接就在页面源代码里，和手动贴上的徽章一样。script 标签比较方便，但有些爬虫不执行 JavaScript；目录站要验证反向链接时，请用 HTML 或 JSON 嵌入。"
+			},
+			"nofollow": {
+				"q": "链接会加 nofollow 吗？",
+				"a": "不会，除非你自己选。很多目录站要的就是 dofollow 链接，所以徽章链接维持原样。每个徽章可以设 nofollow、sponsored 或 ugc。只有底下那行小小的「Powered by Badgewall」是 nofollow。"
+			},
+			"images": {
+				"q": "徽章图片会经过你们转送吗？",
+				"a": "不会。图片照目录站的要求直接从它们那里载入，投票数才会即时更新，它们也能统计曝光。shields 风格徽章则由 Badgewall 产生。"
+			},
+			"selfhost": {
+				"q": "怎么自架？",
+				"a": "按「Deploy to Cloudflare」，设置几个密钥，就有一套跑在 Workers 和 D1 上的 Badgewall。默认关闭注册，只有你能登录。"
+			},
+			"tracking": {
+				"q": "会追踪我的访客吗？",
+				"a": "不会。嵌入内容没有脚本、cookie 或分析工具。我们只记每面墙每天被抓了几次（一个数字），让你知道嵌入有在运作。"
+			}
+		},
+		"openTitle": "开源，而且一直免费。",
+		"openBody": "Badgewall 以 MIT 授权开源，跑在 Cloudflare 的免费方案上。用公开站或自己架，代码和功能都一样。",
+		"open": {
+			"mit": {
+				"title": "MIT 授权",
+				"body": "看、改、拿去用都可以。"
+			},
+			"deploy": {
+				"title": "一键部署",
+				"body": "Workers 加 D1，几分钟就设置好。"
+			},
+			"free": {
+				"title": "没有付费方案",
+				"body": "所有功能，每个人都能用。"
+			},
+			"private": {
+				"title": "不追踪",
+				"body": "嵌入的就是纯 HTML，没有别的。"
+			},
+			"signed": {
+				"title": "数据有签章",
+				"body": "用你的公钥验证每一面墙。"
+			},
+			"api": {
+				"title": "简单的端点",
+				"body": "HTML、JSON、JS、Markdown 和 SVG。"
+			}
+		},
+		"startTitle": "开始创建你的墙",
+		"startBody": "用 Email 登录，一分钟就好。",
+		"startWeb": "在 badgewall.dev 创建",
+		"startDeploy": "部署自己的到 Cloudflare",
+		"startGithub": "在 GitHub 看源代码"
+	},
+	"Docs": {
+		"title": "文档",
+		"intro": "把墙放上网站需要的一切。把 {id} 换成你的墙 ID（在控制台可以看到）。",
+		"toc": "本页内容",
+		"sections": {
+			"quick": {
+				"title": "快速开始",
+				"body": "在控制台创建一面墙、加上徽章，然后到墙的「嵌入」分页复制代码。"
+			},
+			"html": {
+				"title": "服务器端 HTML",
+				"body": "建议用这个。在你的服务器抓墙的 HTML，插进页面。片段里只有链接、图片和一段加了前缀的样式，不会影响页面其他地方。响应缓存 60 秒；你那边也请缓存，请求失败时沿用上一份。"
+			},
+			"json": {
+				"title": "JSON",
+				"body": "自己渲染徽章。服务器设了签章金钥时，每个响应都带 Badgewall-Signature 标头：对响应原始内容的 Ed25519 签章。到 /api/public-key 取公钥，验证失败就不要显示。"
+			},
+			"script": {
+				"title": "Script 标签",
+				"body": "不能改服务器程序时最简单。脚本会把墙插在标签的位置，或放进带 data-badgewall-target 的元素。注意：有些目录站的爬虫不执行 JavaScript，看不到这些链接。"
+			},
+			"readme": {
+				"title": "README",
+				"body": "Markdown 让每个徽章各自是一个链接。合成 SVG 把整面墙放成一张图（GitHub 不会载入 SVG 里的外部图片，所以我们把图片内嵌进去），再连到你的网站。"
+			},
+			"shields": {
+				"title": "shields 风格徽章",
+				"body": "可以在控制台加进墙里，也能直接用下面的网址，不需要账号。选项：style（flat、flat-square、for-the-badge）、label、color、labelColor。静态徽章沿用 shields.io 的格式：减号写成 --、底线写成 __，_ 代表空白。"
+			},
+			"selfhost": {
+				"title": "自架",
+				"body": "Badgewall 是一个 Cloudflare Worker 加一个 D1 数据库。用按钮部署，或克隆仓库后执行下面的命令。要设置这些变数和密钥：",
+				"settings": "注册、允许的 Email、上限、「Powered by」和健康检查，由管理员在控制台的「站点设置」调整，存在数据库里，不必重新部署。"
+			},
+			"api": {
+				"title": "端点",
+				"body": "所有嵌入端点都是公开、只读，并开放 CORS。"
+			},
+			"sdk": {
+				"title": "npm 包",
+				"body": "badgewall 包替你在服务器端抓取：设置公钥后会验证 Ed25519 签名，输出和端点完全相同的 HTML，并把上一份成功的数据留在内存，Badgewall 连不上时页面照常显示。支持 Node 20 以上、Bun、Deno 和边缘运行环境，另有 React／Next.js、Vue／Nuxt、Astro、SvelteKit 组件。"
+			},
+			"cli": {
+				"title": "静态网站（CLI）",
+				"body": "给 Hugo、Jekyll、Eleventy、GitHub Pages 这类没有服务器的网站。在模板放上两个标记，构建后执行 CLI，它会把徽章写进 HTML，爬虫不用执行 JavaScript 也看得到链接。失败时退出码是 1，而且不改动任何文件。新增的徽章要等下次构建才会出现，记得排程定期构建。"
+			}
+		},
+		"vars": {
+			"APP_URL": "网站的 HTTPS 来源，结尾不加斜线。",
+			"ADMIN_EMAIL": "管理员的 Email，一定能登录，也只有他能打开「站点设置」。",
+			"BETTER_AUTH_SECRET": "密钥。至少 32 个随机字元（openssl rand -hex 32）。",
+			"SIGNING_KEY": "密钥，选填。用 scripts/generate-signing-key.mjs 产生的 Ed25519 金钥，替 JSON 响应签章。",
+			"EMAIL": "选填的 send_email 绑定，搭配 EMAIL_FROM。没设时，登录验证码会印在 Worker 日志（wrangler tail）。",
+			"GITHUB_CLIENT_ID": "选填，搭配 GITHUB_CLIENT_SECRET：开启「用 GitHub 登录」。",
+			"GITHUB_TOKEN": "选填。提高 shields 徽章查 GitHub API 的额度。",
+			"SAFE_BROWSING_KEY": "选填。用 Google Safe Browsing 检查链接。",
+			"TURNSTILE_SITE_KEY": "选填，搭配 TURNSTILE_SECRET_KEY：发送登录验证码和举报表单前要先通过 Cloudflare Turnstile。开放注册时建议设置。"
+		},
+		"endpoint": "端点",
+		"returns": "回传",
+		"endpoints": {
+			"html": "HTML 片段",
+			"json": "JSON（有设金钥时会签章）",
+			"js": "插入 HTML 的脚本",
+			"md": "README 用的 Markdown",
+			"svg": "合成 SVG（?width=、?height=、?theme=dark）",
+			"badge": "墙里的 shields 徽章",
+			"static": "静态 shields 徽章"
+		},
+		"theme": {
+			"title": "每个嵌入各自的配色",
+			"body": "在墙的任何嵌入网址加上 ?theme=auto、light 或 dark，就能在这次嵌入盖过墙的配色设置。网站某一区和其他地方配色不同时很有用（例如深色页脚）。auto 会跟着访客的系统设置。没有深色图片的徽章，必要时会自动调整。"
+		}
+	},
+	"Legal": {
+		"draft": "草稿，最后更新于 {date}。",
+		"privacy": "## 我们是谁\n\nbadgewall.dev 上的 Badgewall 由 All Right LLC（美国怀俄明州 Sheridan）营运。联络方式：{email}。\n\n## 我们收集什么\n\n- **账号**：你的 Email、显示名称；如果用 GitHub 登录，还有你的 GitHub 账号 ID。为了安全，我们会保存登录会话和当时的 IP 位址、浏览器 user agent。\n- **墙和徽章**：你加入的名称、链接和图片网址。\n- **嵌入次数**：每面墙每天被请求几次（只有一个数字），不记录是谁请求的。\n\n## 我们不做什么\n\n嵌入内容没有 cookie、脚本或分析工具。徽章图片直接从提供它的目录站载入，那些请求适用它们自己的政策。我们不卖数据，也不放广告。\n\n## 网站分析\n\n我们自己的页面（不含控制台和嵌入内容）透过 Cloudflare Zaraz 使用 Google Analytics 4。欧盟和英国的访客会先被询问是否同意。\n\n## 服务供应商\n\nCloudflare 负责托管服务和发送登录信。Google Safe Browsing 可能会收到你加入的网址，用来检查恶意软件。使用 GitHub 登录时，GitHub 会收到你的登录资讯。\n\n## 保存和删除\n\n你可以随时在控制台删除墙和账号，数据会立刻从我们的数据库移除。托管商的备份依它们的排程到期。\n\n## 自架的版本\n\n如果你使用的是别人自架的 Badgewall，负责你数据的是那个站的经营者，不是 All Right LLC。",
+		"terms": "## 服务\n\nBadgewall 是 All Right LLC「按现状」提供的免费服务，不提供任何保证。我们可能随时修改、限制或停止服务。代码以 MIT 授权开源。\n\n## 你的账号\n\n请保护好你的登录方式。你要为自己加进墙里的内容负责。\n\n## 使用规范\n\n不要加入违法、恶意、误导或侵害他人权利的链接或图片；不要用 Badgewall 发垃圾信息、操作链接或冒充他人；不要试图让服务过载或故障。适用合理使用上限：目前每个账号 20 面墙、每面墙 100 个徽章。\n\n## 移除\n\n违反这些条款的墙，我们可以不另行通知就隐藏，账号也可能被封禁。举报滥用请发信到 {email}，或使用每面墙的举报链接。\n\n## 责任\n\n在法律允许的范围内，All Right LLC 不对间接或衍生损失负责，也不对徽章连到的第三方网站内容负责。\n\n## 联络\n\n{email}"
+	},
+	"Auth": {
+		"title": "登录 Badgewall",
+		"subtitle": "我们会寄 6 位数验证码给你。第一次使用？登录就会创建账号。",
+		"email": "Email",
+		"emailPlaceholder": "you@example.com",
+		"sendCode": "给我发送验证码",
+		"code": "验证码",
+		"codeSent": "验证码已发送到 {email}。",
+		"verify": "登录",
+		"back": "换一个 Email",
+		"resend": "重新发送",
+		"or": "或",
+		"github": "用 GitHub 继续",
+		"closed": "这个网站没有开放注册，请管理员加入你的 Email。",
+		"suspended": "这个账号已被封禁。",
+		"invalidCode": "验证码不对，请检查或重新发送。",
+		"tooMany": "尝试太多次了，请等一分钟再试。",
+		"failed": "发生错误，请再试一次。",
+		"devHint": "没有设置发信服务：验证码印在服务器日志里。",
+		"legal": "继续即表示你同意<terms>服务条款</terms>和<privacy>隐私权政策</privacy>。",
+		"githubNoEmail": "GitHub 没有提供已验证的 Email。请到 github.com/settings/emails 加一个，或改用 Email 验证码登录。",
+		"captcha": "请完成人机验证后再试一次。"
+	},
+	"App": {
+		"nav": {
+			"overview": "概览",
+			"walls": "徽章墙",
+			"newWall": "新增墙",
+			"docs": "文档",
+			"settings": "设置",
+			"home": "首页",
+			"signOut": "退出登录",
+			"account": "账号",
+			"noWalls": "还没有墙",
+			"theme": "外观",
+			"themeSystem": "跟随系统",
+			"themeLight": "浅色",
+			"themeDark": "深色",
+			"language": "语言",
+			"admin": "站点设置"
+		},
+		"overview": {
+			"title": "概览",
+			"walls": "墙",
+			"wallsFooter": "已用 {count}／{max}",
+			"badges": "徽章",
+			"badgesFooter": "分布在 {count} 面墙",
+			"attention": "需要处理",
+			"attentionOk": "一切正常",
+			"attentionBad": "有链接或图片失效",
+			"requests": "嵌入请求",
+			"requestsFooter": "最近 30 天",
+			"vsPrevious": "和前 30 天相比",
+			"chartTitle": "嵌入请求",
+			"chartBody": "你的墙被抓取的次数",
+			"range90": "最近 3 个月",
+			"range30": "最近 30 天",
+			"range7": "最近 7 天",
+			"requestsLabel": "请求",
+			"tableTitle": "你的墙",
+			"empty": "创建第一面墙",
+			"emptyBody": "一面墙放一个产品的徽章。嵌入一次，之后在这里管理。",
+			"noData": "还没有请求。嵌入一面墙后再回来看。"
+		},
+		"table": {
+			"name": "名称",
+			"id": "嵌入 ID",
+			"badges": "徽章",
+			"health": "状态",
+			"requests": "请求（30 天）",
+			"updated": "更新",
+			"open": "开启",
+			"allGood": "正常",
+			"broken": "{count} 个失效"
+		},
+		"newWall": {
+			"title": "新增墙",
+			"body": "通常一个产品或网站一面墙。",
+			"name": "名称",
+			"namePlaceholder": "我的产品",
+			"site": "网站（选填）",
+			"sitePlaceholder": "https://example.com",
+			"create": "创建",
+			"limit": "已达上限：最多 {max} 面墙。",
+			"invalidSite": "请输入完整的 https:// 网址，或留空。"
+		},
+		"wall": {
+			"tabs": {
+				"badges": "徽章",
+				"appearance": "外观",
+				"embed": "嵌入",
+				"settings": "设置"
+			},
+			"preview": "预览",
+			"previewLight": "浅色",
+			"previewDark": "深色",
+			"previewEmpty": "加一个徽章就能看到你的墙。",
+			"requests30": "最近 30 天有 {count} 次嵌入请求",
+			"addBadge": "新增徽章",
+			"checkNow": "立即检查",
+			"checking": "检查中…",
+			"checked": "已检查 {count} 个徽章",
+			"emptyBadges": "还没有徽章",
+			"emptyBadgesBody": "贴上目录站给你的徽章码，或做一个 shields 风格的徽章。",
+			"columns": {
+				"badge": "徽章",
+				"name": "名称",
+				"type": "类型",
+				"link": "链接",
+				"health": "状态",
+				"visible": "显示"
+			},
+			"types": {
+				"image": "目录站",
+				"shield": "Shield",
+				"html": "HTML"
+			},
+			"health": {
+				"ok": "正常",
+				"broken": "失效",
+				"unknown": "未检查"
+			},
+			"edit": "编辑",
+			"openLink": "开启链接",
+			"copyImage": "复制图片网址",
+			"delete": "删除",
+			"deleteBadgeTitle": "删除这个徽章？",
+			"deleteBadgeBody": "「{name}」会从所有嵌入这面墙的页面消失。",
+			"cancel": "取消",
+			"saved": "已保存",
+			"copied": "已复制",
+			"dragHandle": "拖动排序",
+			"moreActions": "更多操作",
+			"limitBadges": "这面墙已达上限：最多 {max} 个徽章。",
+			"error": "保存失败，请再试一次。",
+			"unsafe": "有链接被标记为不安全，无法加入。",
+			"hiddenByAdmin": "管理员已隐藏这面墙，目前不会在任何网站显示。如果你认为是误判，请联系站点管理员。"
+		},
+		"appearance": {
+			"layout": "布局",
+			"layouts": {
+				"row": "横排",
+				"grid": "网格",
+				"marquee": "跑马灯"
+			},
+			"align": "对齐",
+			"aligns": {
+				"start": "靠左",
+				"center": "置中",
+				"end": "靠右"
+			},
+			"height": "徽章高度",
+			"heightOriginal": "原始尺寸",
+			"gap": "间距",
+			"theme": "配色",
+			"themes": {
+				"auto": "跟著访客",
+				"light": "固定浅色",
+				"dark": "固定深色"
+			},
+			"themeHint": "没有深色图片的徽章会用浅色版。",
+			"speed": "跑马灯速度",
+			"speedValue": "一圈 {seconds} 秒",
+			"poweredBy": "显示「Powered by Badgewall」",
+			"poweredByHint": "墙下方一行小小的 nofollow 链接。",
+			"poweredByForced": "站点管理员要求每面墙都显示。"
+		},
+		"embed": {
+			"recommended": "建议",
+			"htmlTitle": "服务器端 HTML",
+			"htmlBody": "在你的服务器抓这面墙，目录站的爬虫就能在页面源代码看到链接。",
+			"scriptTitle": "Script 标签",
+			"scriptBody": "贴在 HTML 任何地方。最简单，但不执行 JavaScript 的爬虫看不到链接。",
+			"jsonTitle": "JSON",
+			"jsonBody": "自己渲染。用 /api/public-key 的公钥验证 Badgewall-Signature 标头。",
+			"readmeTitle": "README",
+			"readmeBody": "Markdown 让每个徽章都能点。SVG 把整面墙放成一张图。",
+			"markdown": "Markdown",
+			"svg": "合成 SVG",
+			"copy": "复制",
+			"endpoint": "端点",
+			"theme": "这次嵌入的配色",
+			"themeWall": "使用墙的设置（{current}）",
+			"themeHint": "会在下面的网址加上 ?theme=。网站某一区和其他地方配色不同时用，例如浅色网站的深色页脚。",
+			"otherStack": "其他／网址",
+			"scriptTarget": "或放进指定的元素：",
+			"steps": {
+				"fetch": "在你的服务器用 GET 请求这个网址，返回的是一段 HTML：只有链接、图片和一小段限定范围的样式。",
+				"insert": "原样（不要转义）输出到要显示徽章的位置，通常是页脚。",
+				"cache": "你这边建议缓存 5 分钟左右；请求失败就什么都不输出，页面照常运行。",
+				"theme": "可选参数：?theme=auto（跟着访客）、light 或 dark。"
+			},
+			"sdkTitle": "npm 包",
+			"sdkBody": "badgewall 包在你的服务器抓取、验证并输出，结果和 HTML 端点相同；Badgewall 连不上时沿用上一份。",
+			"cliBody": "给没有服务器的静态网站：构建时把徽章写进 HTML。新增的徽章要等下次构建才会出现。"
+		},
+		"settings": {
+			"general": "一般",
+			"save": "保存",
+			"danger": "删除墙",
+			"dangerBody": "嵌入这面墙的页面会变成空白，而且无法复原。",
+			"deleteWall": "删除墙",
+			"deleteWallTitle": "删除「{name}」？",
+			"deleteWallBody": "{count} 个徽章会一起删除，嵌入也会失效。",
+			"report": "举报链接",
+			"reportBody": "任何人都能在这个网址举报一面墙。"
+		},
+		"add": {
+			"title": "新增徽章",
+			"editTitle": "编辑徽章",
+			"tabs": {
+				"paste": "贴上代码",
+				"shield": "Shield",
+				"manual": "手动填写"
+			},
+			"pasteLabel": "徽章码",
+			"pastePlaceholder": "<a href=\"https://…\"><img src=\"https://…\" alt=\"Featured on …\" /></a>",
+			"pasteHint": "目录站给的 HTML 或 Markdown（图片徽章、纯文本链接、自带样式的 HTML 徽章都可以），或图片网址。可以一次贴好几个。",
+			"found": "{count, plural, =0 {找不到徽章} other {找到 # 个徽章}}",
+			"noLink": "没有链接，请填上",
+			"addCount": "{count, plural, other {新增 # 个徽章}}",
+			"invalidUrl": "链接和图片都要是 https 网址。",
+			"name": "名称",
+			"link": "链接",
+			"imageLight": "图片网址",
+			"imageDark": "深色图片网址（选填）",
+			"width": "宽度",
+			"height": "高度",
+			"rel": "链接 rel",
+			"relNone": "无（dofollow）",
+			"save": "保存",
+			"source": "来源",
+			"sources": {
+				"static": "静态",
+				"github-stars": "GitHub 星数",
+				"github-forks": "GitHub Fork 数",
+				"github-release": "GitHub 最新版本",
+				"github-license": "GitHub 授权",
+				"github-actions": "GitHub Actions 状态",
+				"npm-version": "npm 版本",
+				"npm-downloads": "npm 下载量",
+				"endpoint": "自订 JSON 端点"
+			},
+			"params": {
+				"repo": "仓库（owner/name）",
+				"workflow": "Workflow 文件名",
+				"branch": "分支（选填）",
+				"package": "包",
+				"period": "期间",
+				"url": "端点网址"
+			},
+			"periods": {
+				"week": "周",
+				"month": "月",
+				"year": "年"
+			},
+			"label": "标签",
+			"message": "内容",
+			"color": "颜色",
+			"labelColor": "标签颜色",
+			"style": "样式",
+			"shieldLink": "链接（选填）",
+			"shieldPreview": "预览",
+			"optional": "选填",
+			"htmlBadge": "HTML",
+			"noLinkHtml": "没有链接",
+			"htmlLabel": "HTML",
+			"htmlHint": "目录站提供的源代码。脚本、事件属性、http 链接和定位样式会被移除。",
+			"invalidHtml": "这段 HTML 清理后没有可用的内容。",
+			"adapt": "没有深色图片时",
+			"adaptHint": "「自动判断」会在保存时分析图片：透明底、深色内容的徽章，在深色模式下自动反转颜色，保持看得清楚。",
+			"adapts": {
+				"auto": "自动判断",
+				"none": "照原样显示",
+				"invert-dark": "深色模式时反转颜色",
+				"invert-light": "浅色模式时反转颜色"
+			}
+		},
+		"account": {
+			"title": "设置",
+			"profile": "个人资料",
+			"name": "显示名称",
+			"email": "Email",
+			"save": "保存",
+			"deleteTitle": "删除账号",
+			"deleteBody": "删除你的账号、所有墙和徽章。嵌入会立刻失效。",
+			"deleteButton": "删除账号",
+			"deleteConfirm": "删除你的账号？",
+			"deleteConfirmBody": "这个操作无法复原。",
+			"deleteFailed": "请重新登录后再删除账号。",
+			"connections": "登录方式",
+			"connectionsBody": "用哪一种都会登录同一个账号。",
+			"emailMethod": "Email 验证码",
+			"github": "GitHub",
+			"connected": "已关联",
+			"connect": "关联",
+			"disconnect": "解除关联",
+			"githubUnavailable": "这个网站没有设置 GitHub 登录。"
+		},
+		"admin": {
+			"title": "站点设置",
+			"settingsTitle": "站点设置",
+			"settingsBody": "保存后 30 秒内生效，不必重新部署。",
+			"registration": "注册",
+			"closed": "关闭",
+			"open": "开放",
+			"closedHint": "只有管理员和下面列出的 Email 能创建账号；已经有账号的人照样能登录。",
+			"openHint": "任何人都能用 Email 创建账号。",
+			"openNoEmail": "还没设置发信，新用户收不到登录验证码。请先加上 EMAIL 绑定。",
+			"allowedEmails": "允许的 Email",
+			"allowedEmailsHint": "一行一个。关闭注册时，这些人仍可创建账号。",
+			"badEmails": "这些不是有效的 Email：{list}",
+			"maxWalls": "每人几面墙",
+			"maxBadges": "每面墙几个徽章",
+			"limitsHint": "调低上限时，已经超过的墙和徽章会保留，只是不能再新增。",
+			"poweredByDefault": "新墙默认显示「Powered by」",
+			"poweredByDefaultHint": "用户可以在每面墙自己关掉。",
+			"poweredByLocked": "每面墙都必须显示「Powered by」",
+			"poweredByLockedHint": "用户不能关掉。公开站建议开启。",
+			"stats": "记录嵌入请求数",
+			"statsHint": "每面墙每天一个数字，给控制台的图表用，不记访客数据。",
+			"healthEmail": "徽章失效时发信给所有者",
+			"healthEmailHint": "每天检查发现失效时，每个徽章发一次。",
+			"healthEmailNoEmail": "还没设置发信，不会发出。",
+			"healthBatch": "每次健康检查几个徽章",
+			"healthBatchHint": "每小时执行一次。每个徽章大约 2 次对外请求；Workers 免费方案每次最多 50 次。",
+			"save": "保存",
+			"env": {
+				"title": "部署设置",
+				"body": "这些用环境变量和密钥设置（wrangler.jsonc 或 Cloudflare 后台）。",
+				"signing": "JSON 签名（SIGNING_KEY）",
+				"email": "发信（EMAIL）",
+				"github": "GitHub 登录",
+				"safeBrowsing": "Safe Browsing",
+				"users": "用户",
+				"walls": "墙",
+				"on": "已设置",
+				"off": "未设置"
+			},
+			"tabs": {
+				"settings": "站点设置",
+				"reports": "举报",
+				"moderation": "墙和用户"
+			}
+		},
+		"moderation": {
+			"resolved": "已结案",
+			"failed": "发生错误，请再试一次。",
+			"wallHidden": "已隐藏这面墙",
+			"wallRestored": "已恢复这面墙",
+			"userBanned": "已封禁",
+			"userRestored": "已恢复账号",
+			"cannotBanAdmin": "管理员账号不能封禁。",
+			"noReports": "没有待处理的举报",
+			"noReportsBody": "公开举报页送来的举报会出现在这里。",
+			"deletedWall": "已删除的墙",
+			"hidden": "已隐藏",
+			"owner": "所有者",
+			"reporter": "举报人",
+			"viewWall": "查看墙",
+			"resolve": "结案",
+			"hideWall": "隐藏这面墙",
+			"searchPlaceholder": "用墙 ID、名称、网站或 Email 搜索",
+			"walls": "墙",
+			"wall": "墙",
+			"users": "用户",
+			"user": "用户",
+			"reports": "举报",
+			"hide": "隐藏",
+			"restore": "恢复",
+			"ban": "封禁",
+			"unban": "恢复",
+			"banTitle": "封禁 {email}？",
+			"banBody": "会退出所有设备、无法再登录。恢复账号之前，他的墙在所有网站都不会显示。",
+			"cancel": "取消",
+			"adminBadge": "管理员"
+		}
+	},
+	"Report": {
+		"title": "举报一面墙",
+		"body": "如果某面墙有有害、违法或误导的链接，请告诉我们。每一则举报我们都会看。",
+		"wall": "墙 ID",
+		"reason": "哪里有问题？",
+		"contact": "你的 Email（选填）",
+		"submit": "送出举报",
+		"thanks": "谢谢，我们会处理。",
+		"error": "送不出去，请确认墙 ID 后再试。"
+	},
+	"NotFound": {
+		"body": "找不到这个页面。",
+		"home": "回首页"
+	}
+}

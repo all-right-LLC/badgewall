@@ -1,0 +1,39 @@
+// Badgewall：一個 Worker 包辦落地頁、控制台（/app）、API 和嵌入端點。
+// 一鍵部署會建立 D1 並替換 database_id；手動部署時填入自己建的資料庫 ID。
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "badgewall",
+	"main": "worker.ts",
+	"compatibility_date": "2026-12-03",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".open-next/assets"
+	},
+	"services": [
+		{
+			// OpenNext 快取需要的自我參照；名稱要和上面的 name 一致
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "badgewall"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "badgewall",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	// 健康檢查：每小時檢查一批最久沒檢查的徽章（數量在站台設定調整）
+	"triggers": { "crons": ["7 * * * *"] },
+	// 只放部署時就要決定的設定。註冊、上限、Powered by、統計、健康檢查等在控制台的「站台設定」調整（存在 D1）。
+	"vars": {
+		"APP_URL": "https://badgewall.example",
+		"ADMIN_EMAIL": "admin@example.com"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true
+}

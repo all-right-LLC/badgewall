@@ -1,0 +1,19 @@
+// OpenNext 在建置時產生這個模組；乾淨的 checkout 還沒有。
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import handler from "./.open-next/worker.js";
+import { handleEmbed, isEmbedPath } from "./src/server/embed/handler";
+import { runHealthChecks } from "./src/server/health";
+import type { Env } from "./src/server/env";
+
+export default {
+	async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+		// 嵌入端點要快：不經過 Next.js
+		const { pathname } = new URL(request.url);
+		if (isEmbedPath(pathname)) return handleEmbed(request, env, ctx);
+		return handler.fetch(request, env, ctx);
+	},
+	async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+		ctx.waitUntil(runHealthChecks(env));
+	},
+} satisfies ExportedHandler<Env>;

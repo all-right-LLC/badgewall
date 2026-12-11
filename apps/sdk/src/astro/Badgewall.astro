@@ -1,0 +1,20 @@
+---
+/**
+ * Astro 元件：<Badgewall id="…" />。在建置或請求時於伺服器端抓好 HTML（靜態輸出時在建置時抓）。
+ */
+import { getWallHtml } from "badgewall";
+
+interface Props {
+	id: string;
+	theme?: "auto" | "light" | "dark";
+	baseUrl?: string;
+	publicKey?: string;
+	cacheSeconds?: number;
+	class?: string;
+}
+
+const { id, class: className, ...opts } = Astro.props;
+const html = await getWallHtml(id, opts);
+---
+
+{html && <div class={className} set:html={html} />}
