@@ -16,7 +16,8 @@
 		"privacy": "Privacy",
 		"terms": "Terms",
 		"selfHost": "Self-host",
-		"madeBy": "Made by <company>All Right LLC</company>. Open source under the MIT license."
+		"madeBy": "Made by <company>All Right LLC</company>. Open source under the MIT license.",
+		"cookies": "Cookie settings"
 	},
 	"Home": {
 		"eyebrow": "Free · Open source · Self-hostable",
@@ -607,5 +608,11 @@
 	"NotFound": {
 		"body": "This page doesn’t exist.",
 		"home": "Back home"
+	},
+	"Consent": {
+		"label": "Cookie consent",
+		"text": "We use Google Analytics to see which pages people read. It uses cookies, and it only runs if you say yes. It never runs in the dashboard or in embeds. <link>Privacy</link>",
+		"accept": "Accept",
+		"reject": "Reject"
 	}
 }

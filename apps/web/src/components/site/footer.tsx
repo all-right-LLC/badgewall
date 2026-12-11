@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/config/site";
 import { Wordmark } from "@/components/logo";
+import { CookieSettings } from "@/components/site/cookie-settings";
+import { analyticsEnabled } from "@/lib/consent";
 
 export async function SiteFooter() {
 	const t = await getTranslations("Nav");
@@ -33,6 +35,7 @@ export async function SiteFooter() {
 					<Link href="/terms" className="hover:text-ink">
 						{t("terms")}
 					</Link>
+					{analyticsEnabled && <CookieSettings label={t("cookies")} />}
 				</nav>
 			</div>
 		</footer>

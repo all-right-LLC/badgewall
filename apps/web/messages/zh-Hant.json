@@ -16,7 +16,8 @@
 		"privacy": "隱私權",
 		"terms": "條款",
 		"selfHost": "自架",
-		"madeBy": "由 <company>All Right LLC</company> 製作，以 MIT 授權開源。"
+		"madeBy": "由 <company>All Right LLC</company> 製作，以 MIT 授權開源。",
+		"cookies": "Cookie 設定"
 	},
 	"Home": {
 		"eyebrow": "免費・開源・可自架",
@@ -607,5 +608,11 @@
 	"NotFound": {
 		"body": "找不到這個頁面。",
 		"home": "回首頁"
+	},
+	"Consent": {
+		"label": "Cookie 同意",
+		"text": "我們使用 Google Analytics 了解大家讀了哪些頁面。它會使用 Cookie，只有你同意後才會執行，控制台和嵌入的徽章牆裡都不會有。<link>隱私說明</link>",
+		"accept": "接受",
+		"reject": "拒絕"
 	}
 }

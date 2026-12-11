@@ -7,6 +7,8 @@ import { routing } from "@/i18n/routing";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
+import { ConsentBanner } from "@/components/site/consent-banner";
+import { analyticsEnabled } from "@/lib/consent";
 import "../globals.css";
 
 const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: ["400", "600", "700", "800", "900"] });
@@ -35,11 +37,19 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 	setRequestLocale(locale);
 	return (
 		<html lang={locale} className={`site ${nunito.variable} ${mono.variable}`} style={{ colorScheme: "light dark" }}>
+			{analyticsEnabled && (
+				<head>
+					{/* 正式站才載入 Zaraz（GA4）；Worker 的回應 Cloudflare 不會自動注入，所以在這裡載。控制台和嵌入端點都不載 */}
+					{/* eslint-disable-next-line @next/next/no-sync-scripts -- Zaraz 官方的載入方式，要比頁面自己的程式先跑 */}
+					<script src="/cdn-cgi/zaraz/i.js" referrerPolicy="origin" />
+				</head>
+			)}
 			<body className="bg-paper font-sans text-ink antialiased">
 				<NextIntlClientProvider>
 					<SiteHeader />
 					<main>{children}</main>
 					<SiteFooter />
+					{analyticsEnabled && <ConsentBanner />}
 				</NextIntlClientProvider>
 			</body>
 		</html>
