@@ -7,5 +7,5 @@ export const site = {
 	supportEmail: "support@allright.dev",
 	company: "All Right LLC",
 	companyUrl: "https://allright.dev",
-	legalUpdated: "2026-12-09",
+	legalUpdated: "2026-12-11",
 };

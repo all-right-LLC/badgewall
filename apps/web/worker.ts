@@ -4,6 +4,7 @@
 import handler from "./.open-next/worker.js";
 import { handleEmbed, isEmbedPath } from "./src/server/embed/handler";
 import { runHealthChecks } from "./src/server/health";
+import { cleanupAuthData } from "./src/server/cleanup";
 import type { Env } from "./src/server/env";
 
 export default {
@@ -20,5 +21,6 @@ export default {
 	},
 	async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
 		ctx.waitUntil(runHealthChecks(env));
+		ctx.waitUntil(cleanupAuthData(env));
 	},
 } satisfies ExportedHandler<Env>;

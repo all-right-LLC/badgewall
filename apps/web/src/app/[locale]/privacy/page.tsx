@@ -20,7 +20,7 @@ export default async function PrivacyPage({ params }: Props) {
 	return (
 		<article className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
 			<h1 className="text-5xl font-black tracking-tight text-brand">{m("privacyTitle")}</h1>
-			<p className="mt-3 text-sm font-semibold text-sub">{t("draft", { date: site.legalUpdated })}</p>
+			<p className="mt-3 text-sm font-semibold text-sub">{t("updated", { date: site.legalUpdated })}</p>
 			<div className="mt-8">
 				<Markdown source={t("privacy", { email: site.supportEmail })} />
 			</div>
