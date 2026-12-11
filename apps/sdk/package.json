@@ -90,5 +90,6 @@
 	},
 	"bugs": {
 		"url": "https://github.com/all-right-LLC/badgewall/issues"
-	}
+	},
+	"packageManager": "pnpm@12.25.1"
 }

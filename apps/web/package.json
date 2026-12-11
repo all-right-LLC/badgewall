@@ -78,5 +78,6 @@
 				"description": "Optional Ed25519 private key from `node scripts/generate-signing-key.mjs`. Signs JSON responses."
 			}
 		}
-	}
+	},
+	"packageManager": "pnpm@12.25.1"
 }
