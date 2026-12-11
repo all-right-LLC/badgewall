@@ -31,7 +31,7 @@
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"bin": {
-		"badgewall": "./dist/cli.js"
+		"badgewall": "dist/cli.js"
 	},
 	"exports": {
 		".": {
@@ -85,8 +85,7 @@
 		"vue": ">=3.3"
 	},
 	"publishConfig": {
-		"access": "public",
-		"provenance": true
+		"access": "public"
 	},
 	"bugs": {
 		"url": "https://github.com/all-right-LLC/badgewall/issues"
