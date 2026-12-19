@@ -15,8 +15,15 @@ export function pickLocale(accept: string | null): Locale {
 }
 
 export default getRequestConfig(async ({ requestLocale }) => {
-	let locale = await requestLocale;
-	if (!hasLocale(routing.locales, locale)) {
+	const requested = await requestLocale;
+	let locale: Locale;
+	if (hasLocale(routing.locales, requested)) {
+		locale = requested;
+	} else if (requested) {
+		// 沒經過 proxy 的網址（/config.json、/api-docs 等）會被當成語言代碼，接著由 [locale]/layout 回 404。
+		// 這裡不能讀 cookie：那些頁面是靜態產生的，執行時讀 cookie 會丟例外變成 500。
+		locale = routing.defaultLocale;
+	} else {
 		// 控制台（/app）沒有語言前綴：先看 cookie，再看瀏覽器語言
 		const cookie = (await cookies()).get("NEXT_LOCALE")?.value;
 		locale = hasLocale(routing.locales, cookie) ? cookie : pickLocale((await headers()).get("accept-language"));
